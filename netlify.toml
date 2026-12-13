@@ -1,0 +1,20 @@
+# The deployable site is the React + Vite app in frontend/.
+# The FastAPI backend in backend/ is not deployed here; the frontend falls back
+# to its built-in sample data when /api is unavailable.
+[build]
+  base = "frontend"
+  # Install from the lockfile first so Vite (a devDependency) is always present,
+  # even when the build runs without Netlify's automatic dependency install.
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 7 requires Node ^20.19.0 || >=22.12.0; the README targets Node 22.
+  NODE_VERSION = "22"
+
+# The app uses client-side routing (BrowserRouter), so deep links such as
+# /workspace or /faculty must serve index.html instead of a 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
