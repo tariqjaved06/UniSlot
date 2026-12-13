@@ -1,0 +1,86 @@
+/* ------------------------------------------------------------------
+   Phones and touch screens
+   Loaded last so these rules win. Three concerns:
+   1. nothing wider than the screen, down to 320px phones;
+   2. touch targets of at least 40px on coarse pointers;
+   3. no running text under ~10.5px on small screens.
+   ------------------------------------------------------------------ */
+
+/* 1. Fit ---------------------------------------------------------- */
+
+/* Grid children may shrink below their content's natural width. */
+.algo-grid, .faculty-grid, .campus-departments, .gen-departments, .gen-rules,
+.audience-grid, .principles, .about-story, .footer-columns { min-width: 0; }
+.algo-grid > *, .faculty-grid > *, .campus-departments > *, .gen-departments > *, .gen-rules > * { min-width: 0; }
+.algo-art, .algo-art svg { max-width: 100%; }
+.faculty-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.table-panel { min-width: 0; }
+
+@media (max-width: 480px) {
+  :root { --shell: calc(100% - 32px); }
+
+  .algo-grid { grid-template-columns: minmax(0, 1fr); }
+  .algo-card, .faculty-card, .campus-department { padding: 20px; }
+
+  /* Timetable controls: the four-way focus switch must fit a 320px phone. */
+  .tt-controls { padding: 14px; gap: 12px; }
+  .tt-controls .segmented button { padding: 0 4px; font-size: 0.8rem; }
+  .tt-day-picker button { padding: 0 10px; }
+
+  /* Long words in headings may break rather than push the page sideways. */
+  h1, h2, h3, .display { overflow-wrap: anywhere; }
+
+  .algo-chain { gap: 6px; }
+  .chain-slot { width: 44px; height: 44px; }
+
+  /* Generate run report: ring above the verdict, stats in a 2 x 2 grid. */
+  .gen-results-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .gen-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); }
+  .gen-stats div { border-right: 0; background: var(--panel); }
+
+  .campus { min-height: 0; }
+  .campus-inner { padding-block: 120px 80px; }
+}
+
+/* 2. Touch targets ------------------------------------------------- */
+
+@media (pointer: coarse), (max-width: 720px) {
+  .segmented button,
+  .tt-controls .segmented button,
+  .tt-day-picker button { height: 40px; }
+  .tt-controls .segmented { height: 50px; }
+
+  .tt-chip { height: 38px; padding: 0 11px; }
+  .tt-cell { gap: 6px; }
+
+  .brand { padding-block: 8px; }
+  .scroll-cue { padding-block: 10px; }
+  .text-button { padding: 10px 4px; margin: -10px -4px; }
+
+  .footer-columns ul { gap: 2px; }
+  .footer-columns a { padding-block: 9px; }
+
+  .faculty-evidence summary { padding-block: 10px; }
+  .source-link { padding-block: 9px; }
+}
+
+/* 3. Legible small type ---------------------------------------------
+   Mono labels render at 0.86em, so anything under ~0.72rem drops below
+   10.5px. These minimums apply at every width. */
+
+.tt-chip { font-size: 0.8rem; }
+.tt-day-head small,
+.tt-closed,
+.board-stats dt,
+.gen-rule-kind,
+.gen-terms .mono,
+.gen-stats dt,
+.metric dt,
+.stat dt small,
+.drawer-facts dt,
+.about-facts dt { font-size: 0.7rem; }
+.algo-match span { font-size: 0.8rem; }
+.algo-rank .mono { font-size: 0.72rem; }
+
+/* Breathing room between the sections of a faculty teaching record. */
+.faculty-evidence h3:not(:first-child) { margin-top: 18px; }

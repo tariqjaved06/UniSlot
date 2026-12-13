@@ -1,0 +1,90 @@
+-- Course-specific backup candidates. Evidence supports suitability; local appointments and availability need review.
+INSERT INTO teachers (full_name, home_dept, designation_source)
+VALUES
+    ('Tayyaba Hanif', 'HUM', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=229'),
+    ('Sohail Ahmad', 'HUM', 'https://ccw.vcomsats.edu.pk/Home/Course?CID=MjAxMQ%3D%3D'),
+    ('Ayesha Aqeel', 'HUM', 'https://www.scribd.com/document/1022957281/Assignment-1'),
+    ('Tayyaba Ehsan', 'MATH', 'https://ww2.comsats.edu.pk/faculty/DesignationWiseFaculty.aspx?Designation=Assistant+Professor&ctl00_ContentPlaceHolder1_RadGrid1ChangePage=1_15'),
+    ('Sadiq Ahmad', 'EE', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=19502'),
+    ('Muhammad Anis-ur-Rehman', 'PHY', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=540'),
+    ('Ali Khaqan', 'EE', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=306')
+ON CONFLICT (full_name) DO NOTHING;
+
+WITH evidence (name, course_code, component, basis, source_url) AS (
+  VALUES
+    ('Azhar Yasin', 'EEE261', 'Lecture', 'Faculty profile lists EEE261 Electromagnetic Theory.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=384'),
+    ('Muhammad Farhan Shafique', 'EEE261', 'Lecture', 'Faculty profile lists Electromagnetic Theory.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=819'),
+    ('Adnan Iftikhar', 'EEE261', 'Lecture', 'Faculty profile lists Electromagnetic Theory.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=33105'),
+    ('Adnan Qureshi', 'EEE371', 'Lecture', 'Faculty profile lists Electric Machines.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=407'),
+    ('Waheed ur Rehman', 'EEE371', 'Lecture', 'Faculty profile lists EEE371 Electric Machines.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=30831'),
+    ('Junaid Ikram', 'EEE371', 'Lecture', 'Faculty profile documents electrical machine design and analysis research.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=4219'),
+    ('Junaid Ikram', 'EEE371', 'Lab', 'Faculty profile documents machine design projects and machine research; verify supervision and equipment access.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=4219'),
+    ('Waheed ur Rehman', 'EEE371', 'Lab', 'Faculty profile lists Electric Machines teaching and applied power engineering projects; verify lab appointment.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=30831'),
+    ('Sadiq Ahmad', 'EEE375', 'Lecture', 'Official profile lists prior EEE375 teaching at Wah. Confirm availability for the Islamabad draft.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=19502'),
+    ('Waheed ur Rehman', 'EEE375', 'Lecture', 'Faculty profile documents electrical power engineering and smart-grid work.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=30831'),
+    ('Junaid Ikram', 'EEE375', 'Lecture', 'Recorded EEE486 Power System Protection teaching supports a related power distribution assignment.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=4219'),
+    ('Sadiq Ahmad', 'EEE375', 'Lab', 'Prior EEE375 teaching and practical power systems work in official profile. Confirm Islamabad availability and lab appointment.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=19502'),
+    ('Waheed ur Rehman', 'EEE375', 'Lab', 'Faculty profile documents practical smart-grid load management and power engineering projects.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=30831'),
+    ('Fawad Zaman', 'EEE223', 'Lecture', 'Official CV lists undergraduate Signals and Systems teaching.', 'https://ww2.comsats.edu.pk/faculty/FacultyCVs/24_11_2023_10_05_06_7010510.pdf#page=3'),
+    ('Ali Khaqan', 'EEE223', 'Lecture', 'Faculty profile lists Digital Signal Processing and his official CV documents signal processing research.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=306'),
+    ('Muhammad Bilal Qasim', 'EEE241', 'Lab', 'Fall 2026 records list Fundamentals of Digital Logic Design lab teaching.', 'https://ww2.comsats.edu.pk/ee/faculty.aspx'),
+    ('Rizwan Azam', 'EEE241', 'Lab', 'Fall 2026 records list Fundamentals of Digital Logic Design lab and lecture teaching.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=4189'),
+    ('Ch. Afaq ur Rahman', 'EEE241', 'Lab', 'Fall 2026 records list Fundamentals of Digital Logic Design lab and lecture teaching.', 'https://ww2.comsats.edu.pk/ee/faculty.aspx'),
+    ('Bilal Tariq Malik', 'EEE241', 'Lab', 'Fall 2026 records list Fundamentals of Digital Logic Design lab teaching.', 'https://ww2.comsats.edu.pk/ee/faculty.aspx'),
+    ('Ume Farwa', 'HUM112', 'Lecture', 'Faculty profile lists Islamic Studies. Confirm routing for the Ethics alternative.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=4288'),
+    ('Tayyaba Hanif', 'HUM112', 'Lecture', 'Faculty profile lists Islamic Studies and publications on teaching religious education. Confirm routing for the Ethics alternative.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=229'),
+    ('Sohail Ahmad', 'HUM113', 'Lecture', 'COMSATS courseware names this instructor for HUM113. Confirm availability for Islamabad sections.', 'https://ccw.vcomsats.edu.pk/Home/Course?CID=MjAxMQ%3D%3D'),
+    ('Tayyaba Hanif', 'HUM113', 'Lecture', 'Faculty profile documents prior HUM111 Pakistan Studies teaching.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=229'),
+    ('Ayesha Aqeel', 'HUM208', 'Lecture', 'Public COMSATS Islamabad coursework names this instructor for Civics and Community Engagement. Confirm appointment.', 'https://www.scribd.com/document/1022957281/Assignment-1'),
+    ('Tayyaba Hanif', 'HUM208', 'Lecture', 'Faculty profile documents Pakistan Studies teaching and civic community well-being research.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=229'),
+    ('Maria Khan', 'HUM120', 'Lecture', 'Recorded Technical and Business Writing assignment and university Functional English teaching.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=25901'),
+    ('Saira Ali Husnain', 'HUM120', 'Lecture', 'Recorded Technical and Business Writing and Functional English teaching; university affiliation is documented in published work.', 'https://jssarchives.com/index.php/Journal/article/download/615/561#page=1'),
+    ('Mehak', 'HUM120', 'Lecture', 'Recorded Technical and Business Writing teaching and an MS in English Literature and Linguistics.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=32924'),
+    ('Anmol Ahmed', 'HUM120', 'Lecture', 'Recorded Technical and Business Writing and Functional English teaching.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=27529'),
+    ('Shams ul Islam', 'MTH375', 'Lecture', 'COMSATS faculty profile lists MTH375 Numerical Computations.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=815'),
+    ('Tayyaba Ehsan', 'MTH375', 'Lecture', 'Public course materials name Tayyaba Ehsan as the MTH375 instructor; listed in the COMSATS faculty directory.', 'https://www.scribd.com/document/967520388/Numerical-Computation-Midterm-Prdicted'),
+    ('Tayyaba Ehsan', 'MTH375', 'Lab', 'COMSATS Islamabad lab material names Tayyaba Ehsan for the MTH375 numerical methods practical.', 'https://www.studocu.com/row/document/comsats-university-islamabad/numerical-computations/mth375-numerical-computations-lab-2-bisection-method-analysis/141734424'),
+    ('Shams ul Islam', 'MTH375', 'Lab', 'Faculty profile lists MTH375 and applied numerical methods teaching; confirm practical assignment.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=815'),
+    ('Tahir Mustafa Madni', 'AIC341', 'Lab', 'Fall 2026 records list Introduction to Computer Vision lab under CSC312.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=782'),
+    ('Shafaq Rasheed', 'AIC341', 'Lab', 'Public academic profile documents computer vision projects and digital image processing lab supervision.', 'https://nutech.edu.pk/team/ms-shafaq-rasheed/'),
+    ('Shafaq Rasheed', 'AIC354', 'Lab', 'Application of machine learning in computer vision and prior Security Analytics and Machine Learning lab teaching.', 'https://nutech.edu.pk/team/ms-shafaq-rasheed/'),
+    ('Muhammad Usman Yaseen', 'AIC354', 'Lab', 'Recorded AIC354 lecture teaching; confirm availability for the practical component.', 'https://ww2.comsats.edu.pk/cs/Faculty.aspx'),
+    ('Tahir Mustafa Madni', 'AIC354', 'Lab', 'Recorded computer vision lab teaching and applied image classification research support this ML practical.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=782'),
+    ('Shafaq Rasheed', 'AIC380', 'Lab', 'Documented deep-learning research projects and lab supervision.', 'https://nutech.edu.pk/team/ms-shafaq-rasheed/'),
+    ('Zobia Rehman', 'AIC380', 'Lab', 'Recorded AIC380 lecture teaching; confirm availability for the practical component.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=25923'),
+    ('Tahir Mustafa Madni', 'AIC380', 'Lab', 'Recorded computer vision lab teaching and applied computer vision research support deep-learning practical work.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=782'),
+    ('Omer Vikas', 'AIC410', 'Lecture', 'Fall 2026 records list CSC210 Professional Practices teaching, a related course in the computing programs.', 'https://ww2.comsats.edu.pk/cs/files/BS%28AI%29.pdf#page=8'),
+    ('Sana Nasir', 'AIC410', 'Lecture', 'Fall 2026 records list CSC210 Professional Practices teaching, a related course in the computing programs.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=25933'),
+    ('Samera Batool', 'AIC498', 'Lab', 'Fall 2026 records list AI Final Year Project II. Recommend for related Part I supervision.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=34268'),
+    ('Tahir Mustafa Madni', 'AIC498', 'Lab', 'Faculty profile documents undergraduate computer vision and computing project supervision.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=782'),
+    ('Javed iqbal', 'CSC498', 'Lab', 'Faculty profile documents computing project coordination and supervision.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=284'),
+    ('Tahir Mustafa Madni', 'CSC498', 'Lab', 'Faculty profile documents undergraduate computing project supervision.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=782'),
+    ('Javed iqbal', 'CSE498', 'Lab', 'Faculty profile documents software engineering and undergraduate project coordination.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=284'),
+    ('Anwar Shaukat', 'CSE498', 'Lab', 'Fall 2026 records list computing project supervision and faculty profile lists software project management.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=2678'),
+    ('Anwar Shaukat', 'CYC498', 'Lab', 'Fall 2026 records list Cyber Security Final Year Project II. Recommend for Part I supervision.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=2678'),
+    ('Nusrat Shaheen', 'DSC498', 'Lecture', 'Fall 2026 records list Data Science Final Year Project II. Recommend for Part I supervision.', 'https://ww2.comsats.edu.pk/cs/files/BS%28DS%29.pdf#page=4'),
+    ('Azhar Yasin', 'EGG498', 'Lab', 'Faculty profile documents electrical engineering final-year project supervision.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=384'),
+    ('Noman Ahmed', 'EGG498', 'Lab', 'Faculty profile documents supervision of electrical engineering final-year projects.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=22134'),
+    ('Azhar Yasin', 'EGG499', 'Lab', 'Faculty profile documents electrical engineering final-year project supervision.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=384'),
+    ('Noman Ahmed', 'EGG499', 'Lab', 'Faculty profile documents supervision of electrical engineering final-year projects.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=22134'),
+    ('Ali Khaqan', 'EGG499', 'Lab', 'Official CV documents engineering project supervision and electrical engineering work.', 'https://ww2.comsats.edu.pk/faculty/FacultyCVs/23_11_2023_12_30_42_3677054.pdf#page=1'),
+    ('Muhammad Anis-ur-Rehman', 'PHY498', 'Lab', 'Faculty profile documents PHY498 Final Year Project teaching at Islamabad.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=540'),
+    ('Aadil Raza', 'PHY498', 'Lab', 'Faculty profile and imported teaching record support an electronics project supervisor suggestion; match project topic first.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=6908'),
+    ('Tehseen Zia', 'AIC498', 'Lab', 'Official CV details artificial intelligence laboratory work and student project supervision.', 'https://ww2.comsats.edu.pk/faculty/FacultyCVs/15_12_2023_13_14_11_3949639.pdf#page=6'),
+    ('Rasool Bukhsh', 'AIC498', 'Lab', 'Fall 2026 allocations document AI programming and AI labs; confirm the project topic and supervisor appointment.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=30756'),
+    ('Ehtisham Dawood', 'CYC498', 'Lab', 'Fall 2026 Penetration Testing teaching and professional security testing experience support security project supervision.', 'https://www.signalhire.com/profiles/ehtisham-dawood/215786846'),
+    ('Najla Raza', 'CYC498', 'Lab', 'Published cybersecurity research and web-security teaching support related project topics.', 'https://prohic.nl/wp-content/uploads/2022/10/469-CyberbullyingHarassmentSystematicReview.October2022.pdf#page=1'),
+    ('Shafaq Rasheed', 'CYC498', 'Lab', 'Recorded Security Analytics and Machine Learning practical teaching and academic project coordination support aligned capstone topics.', 'https://nutech.edu.pk/team/ms-shafaq-rasheed/'),
+    ('Basit Raza', 'CSE498', 'Lab', 'Faculty profile documents final-year project committee work and computing project supervision.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=3012'),
+    ('Tahir Mustafa Madni', 'CSE498', 'Lab', 'Faculty profile documents undergraduate computing project supervision.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=782'),
+    ('Basit Raza', 'DSC498', 'Lecture', 'Faculty profile documents data science research and final-year project committee work.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=3012'),
+    ('Tehseen Zia', 'DSC498', 'Lecture', 'Official CV describes machine learning and data-intensive student projects.', 'https://ww2.comsats.edu.pk/faculty/FacultyCVs/15_12_2023_13_14_11_3949639.pdf#page=6'),
+    ('Rasool Bukhsh', 'DSC498', 'Lecture', 'Recorded programming and AI teaching supports data-oriented projects; confirm topic and availability.', 'https://ww2.comsats.edu.pk/faculty/FacultyDetails.aspx?Uid=30756')
+)
+INSERT INTO draft_instructor_candidates (teacher_id, course_id, component, evidence, source_url)
+SELECT t.teacher_id, c.course_id, e.component, e.basis, e.source_url
+FROM evidence e
+JOIN teachers t ON t.full_name = e.name AND NOT t.is_placeholder
+JOIN courses c ON c.course_code = e.course_code
+WHERE e.course_code <> 'PHY498' OR c.title = 'Capstone Project II'
+ON CONFLICT (teacher_id, course_id, component) DO NOTHING;

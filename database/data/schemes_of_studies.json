@@ -1,0 +1,115 @@
+{
+  "catalog_url": "https://cuonline.comsats.edu.pk/publicaccess/",
+  "latest_catalog_intake": "Fall 2026",
+  "programs": [
+    {
+      "code": "BAI",
+      "department": "CS",
+      "name": "BS Artificial Intelligence",
+      "primary": {
+        "intake": "Fall 2026",
+        "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=217&SessionID=53&DepartmentID=1"
+      }
+    },
+    {
+      "code": "BCS",
+      "department": "CS",
+      "name": "BS Computer Science",
+      "primary": {
+        "intake": "Fall 2026",
+        "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=62&SessionID=53&DepartmentID=1"
+      }
+    },
+    {
+      "code": "BCT",
+      "department": "CS",
+      "name": "BS Cyber Security",
+      "primary": {
+        "intake": "Fall 2026",
+        "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=216&SessionID=53&DepartmentID=1"
+      }
+    },
+    {
+      "code": "BDS",
+      "department": "CS",
+      "name": "BS Data Science",
+      "primary": {
+        "intake": "Fall 2026",
+        "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=218&SessionID=53&DepartmentID=1"
+      },
+      "references": [
+        {
+          "intake": "Spring 2026",
+          "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=218&SessionID=52&DepartmentID=1",
+          "note": "The Fall 2026 report lists elective credit requirements but omits the named elective courses. The Spring 2026 named courses are intake-specific reference material."
+        }
+      ]
+    },
+    {
+      "code": "BSE",
+      "department": "CS",
+      "name": "BS Software Engineering",
+      "primary": {
+        "intake": "Fall 2026",
+        "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=149&SessionID=53&DepartmentID=1"
+      }
+    },
+    {
+      "code": "BEE",
+      "department": "EE",
+      "name": "BS Electrical Engineering",
+      "primary": {
+        "intake": "Fall 2026",
+        "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=38&SessionID=53&DepartmentID=58"
+      }
+    },
+    {
+      "code": "EEE",
+      "department": "EE",
+      "name": "BS Electrical (Electronics) Engineering",
+      "primary": {
+        "intake": "Fall 2026",
+        "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=68&SessionID=53&DepartmentID=58"
+      },
+      "references": [
+        {"intake": "Fall 2025", "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=68&SessionID=51&DepartmentID=58"},
+        {"intake": "Fall 2024", "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=68&SessionID=49&DepartmentID=58"},
+        {"intake": "Fall 2023", "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=68&SessionID=46&DepartmentID=58"}
+      ]
+    },
+    {
+      "code": "BEL",
+      "department": "PHY",
+      "name": "BS Electronics",
+      "primary": {
+        "intake": "Fall 2023",
+        "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=16&SessionID=46&DepartmentID=45"
+      },
+      "references": [
+        {
+          "intake": "Fall 2026",
+          "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=16&SessionID=53&DepartmentID=45",
+          "note": "This report has no course rows. Fall 2023 is the newest populated report found."
+        }
+      ]
+    },
+    {
+      "code": "BPH",
+      "department": "PHY",
+      "name": "BS Physics",
+      "primary": {
+        "intake": "Fall 2026",
+        "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=17&SessionID=53&DepartmentID=45"
+      }
+    },
+    {
+      "code": "ELC",
+      "department": "PHY",
+      "name": "BS Electronics and Computing",
+      "primary": {
+        "intake": "Fall 2026",
+        "url": "https://cuonline.comsats.edu.pk/publicaccess/SearchSchemeofStudiesTentativePrintable.aspx?ProgramID=243&SessionID=53&DepartmentID=45"
+      }
+    }
+  ]
+}

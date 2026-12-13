@@ -1,0 +1,84 @@
+/* ------------------------------------------------------------------
+   UniSlot design tokens
+   Onyx and champagne: pearl text on a deep warm black, a champagne-gold
+   accent, and muted jewel tones (copper, jade, sapphire) used only to
+   tell departments apart.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+
+  /* Channels, so translucent tints stay on-palette: rgb(var(--x-rgb) / a) */
+  --bg-rgb: 10 9 8;
+  --bg-raised-rgb: 16 15 13;
+  --panel-rgb: 21 19 17;
+  --panel-2-rgb: 27 25 22;
+  --ink-rgb: 244 239 228;
+  --accent-rgb: 217 182 115;
+  --phy-rgb: 223 159 127;
+  --cs-rgb: 124 196 164;
+  --ee-rgb: 143 168 230;
+  --ok-rgb: 124 196 164;
+  --warn-rgb: 226 180 99;
+  --danger-rgb: 232 144 126;
+
+  /* Surfaces: warm onyx */
+  --bg: rgb(var(--bg-rgb));
+  --bg-raised: rgb(var(--bg-raised-rgb));
+  --panel: rgb(var(--panel-rgb));
+  --panel-2: rgb(var(--panel-2-rgb));
+  --panel-3: #24211d;
+
+  /* Ink: pearl */
+  --ink: rgb(var(--ink-rgb));
+  --ink-2: #cbc3b4;
+  --ink-3: #978e7f;
+  --ink-4: #736b5e;
+
+  /* Hairlines */
+  --line: rgb(var(--ink-rgb) / 0.08);
+  --line-2: rgb(var(--ink-rgb) / 0.14);
+  --line-3: rgb(var(--ink-rgb) / 0.24);
+
+  /* Accent: champagne gold */
+  --accent: rgb(var(--accent-rgb));
+  --accent-soft: rgb(var(--accent-rgb) / 0.12);
+  --accent-glow: rgb(var(--accent-rgb) / 0.24);
+  --gold-text: linear-gradient(180deg, #f7e9c4 8%, #dcb976 52%, #b48e4a 100%);
+  --gold-fill: linear-gradient(180deg, #faf3e2 0%, #ecd8a8 100%);
+
+  /* Departments: muted jewel tones */
+  --phy: rgb(var(--phy-rgb));
+  --cs: rgb(var(--cs-rgb));
+  --ee: rgb(var(--ee-rgb));
+  --phy-bg: rgb(var(--phy-rgb) / 0.1);
+  --cs-bg: rgb(var(--cs-rgb) / 0.1);
+  --ee-bg: rgb(var(--ee-rgb) / 0.1);
+
+  /* States */
+  --ok: rgb(var(--ok-rgb));
+  --ok-bg: rgb(var(--ok-rgb) / 0.1);
+  --warn: rgb(var(--warn-rgb));
+  --danger: rgb(var(--danger-rgb));
+  --danger-bg: rgb(var(--danger-rgb) / 0.1);
+  --danger-ink: #f4cbc1;
+
+  /* Type */
+  --font-heading: "Boldonse", "Arial Black", Impact, sans-serif;
+  --font-sans: "Mona Sans Variable", "Segoe UI", Arial, sans-serif;
+  --font-mono: "Monaspace Neon", ui-monospace, "Cascadia Code", Menlo, monospace;
+
+  /* Shape and rhythm */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shell: min(1240px, calc(100% - 48px));
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --shadow-lg: 0 40px 120px -40px rgb(0 0 0 / 0.8), 0 0 0 1px var(--line);
+  --on-light: #1c160c;
+}
+
+[data-department="PHY"] { --dept: var(--phy); --dept-bg: var(--phy-bg); }
+[data-department="CS"] { --dept: var(--cs); --dept-bg: var(--cs-bg); }
+[data-department="EE"] { --dept: var(--ee); --dept-bg: var(--ee-bg); }
